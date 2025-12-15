@@ -6,11 +6,19 @@ public class Conn {
 
     Connection c;
     Statement s;
-    Conn() {
+
+    public Conn() {
         try {
-            c = DriverManager.getConnection("jdbc:mysql:///ebs", "root", "Root@1234");
+            Class.forName("com.mysql.cj.jdbc.Driver"); // ensures driver is loaded
+            c = DriverManager.getConnection("jdbc:mysql://localhost:3306/ebs", "root", "Root@1234");
+
+            // ✅ Ensure changes (INSERT/UPDATE) are committed immediately
+            c.setAutoCommit(true);
+
             s = c.createStatement();
+            System.out.println("✅ Connected to MySQL Database: ebs");
         } catch (Exception e) {
+            System.out.println("❌ Database Connection Failed!");
             e.printStackTrace();
         }
     }
